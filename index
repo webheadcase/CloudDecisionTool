@@ -5,14 +5,16 @@
 <title>Cloud Workload Decision Matrix</title>
 <style>
 body { font-family: Segoe UI, Arial, sans-serif; margin: 30px; }
-h1, h2 { color: #003366; }
+h1, h2, h3 { color: #003366; }
 table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
 th, td { border: 1px solid #ccc; padding: 8px; }
 th { background: #f4f6f8; }
 select { width: 100%; }
-.result { padding: 15px; background: #eef5ff; border-left: 5px solid #0078d4; }
-.badge { display: inline-block; padding: 4px 8px; background: #0078d4; color: white; border-radius: 4px; }
-ul { margin-top: 5px; }
+.result { padding: 15px; margin-top: 20px; background: #eef5ff; border-left: 5px solid #0078d4; }
+.badge { display: inline-block; padding: 4px 10px; background: #0078d4; color: white; border-radius: 4px; }
+.low { color: green; font-weight: bold; }
+.medium { color: #b8860b; font-weight: bold; }
+.high { color: red; font-weight: bold; }
 </style>
 </head>
 
@@ -20,28 +22,53 @@ ul { margin-top: 5px; }
 
 <h1>Cloud Workload Decision Matrix</h1>
 
-<h2>1. Cloud Suitability Questionnaire</h2>
+<h2>1. Cloud Suitability, FinOps & Architecture Assessment</h2>
 <table id="questions">
 <tr>
-<th>Category</th>
+<th>Domain</th>
 <th>Question</th>
 <th>Response</th>
 </tr>
 
-<tr><td>Business</td><td>Is this a commodity or standardized capability?</td><td><select><option></option><option value="2">Yes</option><option value="1">Partial</option><option value="0">No</option></select></td></tr>
-<tr><td>Business</td><td>Is customization minimal or avoidable?</td><td><select><option></option><option value="2">Yes</option><option value="1">Partial</option><option value="0">No</option></select></td></tr>
+<!-- Business -->
+<tr><td>Business</td><td>Commodity or standardized capability?</td>
+<td><select><option></option><option value="2">Yes</option><option value="1">Partial</option><option value="0">No</option></select></td></tr>
 
-<tr><td>Technical</td><td>Does the workload benefit from elastic scaling?</td><td><select><option></option><option value="2">Yes</option><option value="1">Partial</option><option value="0">No</option></select></td></tr>
-<tr><td>Technical</td><td>Does it require OS‑level control?</td><td><select><option></option><option value="0">Yes</option><option value="1">Partial</option><option value="2">No</option></select></td></tr>
+<tr><td>Business</td><td>Customization minimal or avoidable?</td>
+<td><select><option></option><option value="2">Yes</option><option value="1">Partial</option><option value="0">No</option></select></td></tr>
 
-<tr><td>Data</td><td>Contains regulated or restricted data?</td><td><select><option></option><option value="0">Yes</option><option value="1">Partial</option><option value="2">No</option></select></td></tr>
+<!-- Technical -->
+<tr><td>Technical</td><td>Benefits from elastic or burst scaling?</td>
+<td><select><option></option><option value="2">Yes</option><option value="1">Partial</option><option value="0">No</option></select></td></tr>
 
-<tr><td>Networking</td><td>Requires private connectivity (VPN / ExpressRoute)?</td><td><select><option></option><option value="0">Yes</option><option value="1">Partial</option><option value="2">No</option></select></td></tr>
-<tr><td>Networking</td><td>Latency‑sensitive to on‑prem systems?</td><td><select><option></option><option value="0">Yes</option><option value="1">Partial</option><option value="2">No</option></select></td></tr>
+<tr><td>Technical</td><td>Requires OS‑level control?</td>
+<td><select><option></option><option value="0">Yes</option><option value="1">Partial</option><option value="2">No</option></select></td></tr>
 
-<tr><td>Operations</td><td>Can tolerate vendor‑managed updates?</td><td><select><option></option><option value="2">Yes</option><option value="1">Partial</option><option value="0">No</option></select></td></tr>
+<!-- Data -->
+<tr><td>Data</td><td>Contains regulated or restricted data?</td>
+<td><select><option></option><option value="0">Yes</option><option value="1">Partial</option><option value="2">No</option></select></td></tr>
 
-<tr><td>Financial</td><td>Clear cost owner and budget?</td><td><select><option></option><option value="2">Yes</option><option value="1">Partial</option><option value="0">No</option></select></td></tr>
+<!-- Networking -->
+<tr><td>Networking</td><td>Requires private connectivity (VPN / ExpressRoute)?</td>
+<td><select><option></option><option value="0">Yes</option><option value="1">Partial</option><option value="2">No</option></select></td></tr>
+
+<tr><td>Networking</td><td>Latency‑sensitive to on‑prem systems?</td>
+<td><select><option></option><option value="0">Yes</option><option value="1">Partial</option><option value="2">No</option></select></td></tr>
+
+<!-- Operations -->
+<tr><td>Operations</td><td>Can tolerate vendor‑managed updates?</td>
+<td><select><option></option><option value="2">Yes</option><option value="1">Partial</option><option value="0">No</option></select></td></tr>
+
+<!-- FinOps -->
+<tr><td>FinOps</td><td>Clear cost owner and budget?</td>
+<td><select><option></option><option value="2">Yes</option><option value="1">Partial</option><option value="0">No</option></select></td></tr>
+
+<tr><td>FinOps</td><td>Usage predictable and forecastable?</td>
+<td><select><option></option><option value="2">Yes</option><option value="1">Partial</option><option value="0">No</option></select></td></tr>
+
+<tr><td>FinOps</td><td>Can be isolated to its own subscription/enrollment?</td>
+<td><select><option></option><option value="2">Yes</option><option value="1">Partial</option><option value="0">No</option></select></td></tr>
+
 </table>
 
 <button onclick="evaluate()">Evaluate Workload</button>
@@ -51,35 +78,39 @@ ul { margin-top: 5px; }
 <script>
 function evaluate() {
   let rows = document.querySelectorAll("#questions tr");
-  let saas = 0, paas = 0, iaas = 0;
+  let saas = 0, paas = 0, iaas = 0, finops = 0;
 
   rows.forEach((r, i) => {
     if (i === 0) return;
-    let category = r.cells[0].innerText;
+    let domain = r.cells[0].innerText;
     let value = parseInt(r.cells[2].querySelector("select").value || 0);
 
-    if (category === "Business") saas += value;
-    if (category === "Technical") paas += value;
-    if (category === "Networking" || category === "Data") iaas += (2 - value);
-    if (category === "Operations") paas += value;
+    if (domain === "Business") saas += value;
+    if (domain === "Technical" || domain === "Operations") paas += value;
+    if (domain === "Networking" || domain === "Data") iaas += (2 - value);
+    if (domain === "FinOps") finops += value;
   });
 
   let model = "IaaS";
   if (saas >= paas && saas >= iaas) model = "SaaS";
   else if (paas >= saas && paas >= iaas) model = "PaaS";
 
+  let budgetRisk = "Low";
+  if (finops <= 2) budgetRisk = "High";
+  else if (finops <= 4) budgetRisk = "Medium";
+
   let services = {
     SaaS: [
       "Microsoft 365 (Exchange, SharePoint, Teams)",
-      "ServiceNow / Workday / SaaS Marketplace",
-      "Azure AD (Entra ID)"
+      "Azure AD (Entra ID)",
+      "SaaS Marketplace solutions"
     ],
     PaaS: [
       "Azure App Service",
       "Azure Functions",
       "Azure SQL / Cosmos DB",
       "Private Endpoints",
-      "Azure Application Gateway"
+      "Application Gateway"
     ],
     IaaS: [
       "Azure Virtual Machines",
@@ -90,7 +121,14 @@ function evaluate() {
     ]
   };
 
+  let pillars = {
+    SaaS: ["Cost Optimization", "Operational Excellence", "Security"],
+    PaaS: ["Reliability", "Performance Efficiency", "Security"],
+    IaaS: ["Reliability", "Security", "Operational Excellence"]
+  };
+
   let svcList = services[model].map(s => `<li>${s}</li>`).join("");
+  let pillarList = pillars[model].map(p => `<li>${p}</li>`).join("");
 
   document.getElementById("output").style.display = "block";
   document.getElementById("output").innerHTML = `
@@ -102,16 +140,23 @@ function evaluate() {
       <li>SaaS: ${saas}</li>
       <li>PaaS: ${paas}</li>
       <li>IaaS: ${iaas}</li>
+      <li>FinOps Score: ${finops}</li>
     </ul>
+
+    <h3>Budget Risk</h3>
+    <p class="${budgetRisk.toLowerCase()}">${budgetRisk}</p>
 
     <h3>Suggested Azure Services</h3>
     <ul>${svcList}</ul>
 
-    <h3>Networking Considerations</h3>
+    <h3>Azure Well‑Architected Alignment</h3>
+    <ul>${pillarList}</ul>
+
+    <h3>Networking Guidance</h3>
     <ul>
-      <li>Private connectivity required: ${iaas > paas ? "Yes" : "Maybe"}</li>
-      <li>Use Private Endpoints where possible</li>
-      <li>Segment via VNETs and subnets</li>
+      <li>Use Private Endpoints for data plane traffic</li>
+      <li>Segment workloads via VNETs and subnets</li>
+      <li>Prefer platform‑managed ingress where possible</li>
     </ul>
   `;
 }
